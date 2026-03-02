@@ -1,8 +1,7 @@
-import { Stack } from "expo-router";
-
 import { StyleSheet, View } from "react-native";
 
 import { ScreenContent } from "@/components/ScreenContent";
+import { Stack } from "expo-router";
 
 export default function Home() {
   return (
