@@ -1,23 +1,22 @@
-import { Stack } from 'expo-router';
+import { Text, View } from 'react-native';
 
-import { StyleSheet, View } from 'react-native';
-
-import { ScreenContent } from '@/components/ScreenContent';
-
-export default function Home() {
+function Foo() {
   return (
-    <>
-      <Stack.Screen options={{ title: 'Tab One' }} />
-      <View style={styles.container}>
-        <ScreenContent path="app/(tabs)/index.tsx" title="Tab One" />
-      </View>
-    </>
+    <View className="flex-row items-center justify-center gap-3">
+      <View className="block h-8 w-8 rounded-full bg-rose-950" />
+      <Text className="text-xl font-bold text-blue-500">Welcome to Nativewind!</Text>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-  },
-});
+export default function App() {
+  const data = [1, 2, 3, 4];
+
+  return (
+    <View className="flex-1 items-center justify-center gap-5 bg-white">
+      {data.map((val) => (
+        <Foo key={val} />
+      ))}
+    </View>
+  );
+}
