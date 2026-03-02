@@ -1,7 +1,7 @@
-import React from 'react';
-import { Text, View } from 'react-native';
+import React from "react";
+import { Text, View } from "react-native";
 
-import { EditScreenInfo } from './EditScreenInfo';
+import { EditScreenInfo } from "./EditScreenInfo";
 
 interface ScreenContentProps {
   title: string;
@@ -9,7 +9,11 @@ interface ScreenContentProps {
   children?: React.ReactNode;
 }
 
-export const ScreenContent: React.FC<ScreenContentProps> = ({ title, path, children }) => {
+export const ScreenContent: React.FC<ScreenContentProps> = ({
+  title,
+  path,
+  children,
+}) => {
   return (
     <View className={styles.container}>
       <Text className={styles.title}>{title}</Text>
