@@ -1,24 +1,42 @@
-import { Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 
-function Foo() {
+import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
+
+function PokemonCard(props: { name: string }) {
   return (
-    <View className="flex-row items-center justify-center gap-3">
+    <View className="flex-row items-center gap-3 py-2 px-5 border border-b-neutral-600 rounded-md">
       <View className="block h-8 w-8 rounded-full bg-rose-950" />
-      <Text className="text-xl font-bold text-blue-500">
-        Welcome to Nativewind!
-      </Text>
+      <Text className="text-xl font-bold">{props.name}</Text>
     </View>
   );
 }
 
 export default function App() {
-  const data = [1, 2, 3, 4];
+  interface ApiV2PokemonsResult {
+    data: {
+      results: {
+        name: string;
+      }[];
+    };
+  }
+
+  const { data } = useQuery({
+    queryKey: ["pokemons"],
+    queryFn: () =>
+      axios.get(
+        "https://pokeapi.co/api/v2/pokemon",
+      ) as unknown as ApiV2PokemonsResult,
+  });
 
   return (
-    <View className="flex-1 items-center justify-center gap-5 bg-white">
-      {data.map((val) => (
-        <Foo key={val} />
+    <ScrollView
+      className="bg-white flex items-center"
+      contentContainerClassName="w-[600px] py-5 gap-3 bg-white "
+    >
+      {data?.data?.results.map(({ name }) => (
+        <PokemonCard key={name} name={name} />
       ))}
-    </View>
+    </ScrollView>
   );
 }
